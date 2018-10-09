@@ -1,0 +1,1 @@
+The Framework has a specific visualization designed to make the encoding easier 
