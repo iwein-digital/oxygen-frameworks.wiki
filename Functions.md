@@ -1,0 +1,1 @@
+The Framework offers several function that allow the user to compose XML text more efficiently.
