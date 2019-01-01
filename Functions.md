@@ -1,6 +1,6 @@
 The Framework offers several function that allow the user to compose XML text more efficiently. In this page you can find a brief description of all functions.
 
-#Main Tabs
+# Main Tabs
 
 Most function are divided into different categories, that correspond with one of the five main tabs: "Insert Tags", "Attributes", "Abbreviation", "Full Words", "Special Characters".
 
@@ -18,9 +18,9 @@ Each of these categories groups together a set of related functions:
 
 **Special Characters** = Functions that add a single special character (not XML elements)
 
-##Insert Tags
+## Insert Tags
 
-###Regularize
+### Regularize
 
 Shortcut: Shift + Cmd + R / Shift + Ctrl + R
 
