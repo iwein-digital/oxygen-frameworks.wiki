@@ -2,7 +2,7 @@ The Framework offers several function that allow the user to compose XML text mo
 
 Most function are divided into different categories, that correspond with one of the five main tabs: "Insert Tags", "Attributes", "Abbreviation", "Full Words", "Special Characters".
 
-![alt text]["img/main_tabs.png"]
+![alt text]("img/main_tabs.png")
 
 Insert Tags = Most functions that insert XML elements and some other general content objects (except abbreviations, see below).
 
