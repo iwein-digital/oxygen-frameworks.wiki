@@ -28,3 +28,9 @@ Whenever you hover over a linebreak, the corresponding folio number will be disp
 
 Decorations and Initials are displayed with colors.
 
+
+## Styles
+
+The styles make different visualizations of the abbreviations and regularizations. **Show-abbr** will only display the abbreviations in bold font (\<am>) and hide the expansions (\<ex>). **Show-exp** will only display the expansion in bold font (\<ex>) and hide the corresponding abbreviations (\<am>). You have to use only one of them (or none), **never select both of them!**. If you hover with the mouse over the abbreviation or expansion in bold, the corresponding expansion or abbreviation will be displayed in a smaller font size. You can even click on that space and edit the normally hidden text as long as the mouse pointer remains over the text.
+
+**Show-orig** and **Show-reg** have exactly the same behaviour as Show-abbr and Show-exp, but regarding the elements \<orig> and \<reg>. You can select any one of them, but never both.

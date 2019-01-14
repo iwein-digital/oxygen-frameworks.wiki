@@ -20,17 +20,79 @@ Each of these categories groups together a set of related functions:
 
 ## Insert Tags
 
-### Regularize
+### Regularize (first section)
 
 Shortcut: Shift + Cmd + R / Shift + Ctrl + R
 
-This is the main function to encode regularizations, adding content inside an <orig> and a <reg> elements within a <choice> element. The function works in two different ways, depending if some text is selected or not. If no text is selected, all the elements are added empty and need to be manually completed by the user. If some text is selected, it will be used as content for the <orig> element. 
+This is the main function to encode regularizations, adding content inside an \<orig> and a \<reg> elements within a \<choice> element. The function works in two different ways, depending if some text is selected or not. If no text is selected, all the elements are added empty and need to be manually completed by the user. If some text is selected, it will be used as content for the \<orig> element. 
 
-As the program has been designed for Middle High German texts, the most common regularization is u-v and i-j. For that reason, if one of those letters is selected, the function automatically assings the selected letter to <orig> and the corresponding regularization to <reg>. For example, if an "u" is selected, the final result is:
+As the program has been designed for Middle High German texts, the most common regularization is u-v and i-j. For that reason, if one of those letters is selected, the function automatically assings the selected letter to \<orig> and the corresponding regularization to \<reg>. For example, if an "u" is selected, the final result is:
 
 	<choice><orig>u</orig><reg>v</reg></choice>
 
-A more 
+If a j is selected, the final result is:
+
+	<choice><orig>j</orig><reg>i</reg></choice>
+
+This is the "smart" and fast way to create abbreviations for i/j and u/v, however, it is also possible to insert them using the four explicit options: u=v, v=>u, i=>j, j=>i. These options insert the first character within the \<orig> element and the second in the \<reg> element. So, for example, the u=>v option creates the following code:
+
+	<choice><orig>u</orig><reg>v</reg></choice>
+
+### Add, Del, Damage (Second Section)
+
+To understand how to use the elements in this section, consult the Guidelines.
+
+Add inserts an \<add> element. A dialogue-box requires to include the attribute @place, which indicates the place the content has been added. If the @place= "above", the content will be represented as superindex.
+
+Del inserts a \<del> element. The content of the element is represented with a strike through. This does not mean that the text has been deleted using this method in the source. It could be underlines, or erased, but the representation in the framework will always be strikethrough, in order to easily identify the element and avoid confusion with other visualizations.
+
+Damage inserts a \<damage> element.
+
+### Pb, Cb
+
+Insert \<pb> (page break) or \<cb> (column break) element. The dialogue-box will ask for the value of the attribute @n, which is the corresponding folio/column number. For \<pb> the format 1r/1v is expected. For \<cb>, the format 1r-a/1r-b/1r-c is expected.
+
+If you want to know the previous folio number, the best way is to place the mouse cursor over a \<lb>. 
+
+### Decoration, Initial, Rubric
+
+These commands insert elements related to highlighting of text through font color and font style.
+
+**Decoration(red)** inserts a \<hi> element with the attribute **@rend="decoration color:red"**. If the color of the decoration is not red, you should change it to "decoration color:xxxx". However, most decorations are red. The decoration is a stroke of color ink on one or more letters used to highlight them (not to indicate their deletion!) Example decoration can be found in the first letter of every line [Cgm 714](https://digi.ub.uni-heidelberg.de/diglit_protected/bsb_cgm714_foll147-161/0002/image)
+
+**Initial** inserts a \<hi> element with the attribute **@rend="initial"**. A dialogue-box ask for the color of the initial, which is added to the content of the @rend attribute as "color:xxxx". The options are "red", "blue" and "gold".
+
+**Rubric** inserts a \<hi> element with the attribute @rend="color:red". This is shared with the decoration and initials, but without any additions means that the text is written in a normal size and style, but with red colored ink.
+
+### Lb
+
+Inserts a \<lb> element. A dialogue box asks for the value of the attribute @n, which must have a numerical value. A value is suggested on the box, which corresponds to the value of the @n attribute of the previous \<lb> plus one. This makes their inclusion easier, and helps to check if the intended value is correct, but you should always double check, because in some cases the suggested value might not be correct.
+
+### Metamark, Note, Pc
+
+
+### Comment
+
+Inserts a comment with <!---     ---->. This is not an xml element, but a comment that will normally not be read when parsing the file. It's a comment meant for future human readers, particularly the correctors of the file.
+
+### New Stanza, New Verse, New Word
+
+
+## Attributes
+
+### Verse and Line Number
+
+
+### Indent
+
+### Join
+
+
+### Broken-word
+
+## Abbreviation
+
+
 
 
 
