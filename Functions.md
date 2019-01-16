@@ -10,13 +10,13 @@ Each of these categories groups together a set of related functions:
 
 **[Insert Tags](#insert-tags)** = Most functions that insert XML elements and some other general content objects (except abbreviations, see below).
 
-**Attributes** = Functions that change or add attributes.
+**[Attributes](#attributes)** = Functions that change or add attributes.
 
-**Abbreviation** = Abbreviations are XML elements, but they have their own tab.
+**[Abbreviation](#abbreviation)** = Abbreviations are XML elements, but they have their own tab.
 
-**Full Words** = Functions that insert commonly occuring words with abbreviations or other phenomena that need a specific encoding.
+**[Full Words](#full-word)** = Functions that insert commonly occuring words with abbreviations or other phenomena that need a specific encoding.
 
-**Special Characters** = Functions that add a single special character (not XML elements)
+**[Special Characters](#sp-char)** = Functions that add a single special character (not XML elements)
 
 Below there is a detailed description of each of these.
 
@@ -103,7 +103,7 @@ New Verse includes a \<l> element including a \<lb> and five \<w>. This will alw
 
 Inserts a new \<w> element. If standing on a \<l> element, the \<w> element is inserted in the current space within the \<l>. If standing in any line-level element (\<w>, \<pc>, \<metamark>) it is inserted after the current element. If standing in an element whose ancestor is a \<w> element (\<hi>, \<am>, \<reg>, etc.) the new \<w> is inserted after that ancestor \<w>.
 
-
+<a name="attributes"></a>
 # Attributes
 
 ### Verse and Line Number
@@ -128,7 +128,7 @@ Adds the attribute @part to the current element. This attribute indicates that t
 
 When adding this attribute on one element, the function automatically adds the corresponding attribute in the element for the other part of the word (if possible). So, if you add @part= "I" to one \<w> element, the following \<w> will get the attribute @part= "F". If you add @part= "F", the previous \<w> will get the attribute @part= "I". If there is no corresponding sibling \<w> element, then the attribute is only added in the current element.
 
-
+<a name="abbreviation"></a>
 # Abbreviation
 
 ## Abbr (Shift + Cmd + A / Shift + Ctrl + A)
@@ -144,6 +144,7 @@ The content is inserted through a dialogue box which asks in turn:
 
 If a letter is selected prior to activating the function, that letter is suggested as the base letter in the first dialogue box.
 
+<a name="full-words"></a>
 # Full words
 
 Insert the encoding for commonly occurring full words. The options are:
@@ -153,7 +154,7 @@ Insert the encoding for commonly occurring full words. The options are:
 	<choice><orig>v</orig><reg>u</reg></choice><choice><am>n̄</am><ex>nd</ex></choice>
 
 
-
+<a name="sp-char"></a>
 # Special Characters
 
 These options insert one or more characters, without any tags. 
