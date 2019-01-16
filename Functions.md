@@ -18,7 +18,7 @@ Each of these categories groups together a set of related functions:
 
 **Special Characters** = Functions that add a single special character (not XML elements)
 
-## Insert Tags
+# Insert Tags
 
 ### Regularize (first section)
 
@@ -70,27 +70,82 @@ Inserts a \<lb> element. A dialogue box asks for the value of the attribute @n, 
 
 ### Metamark, Note, Pc
 
+Metamark inserts a \<metamark> element.
+
+Note inserts a \<note> element.
+
+Pc inserts a \<pc> element, with the attribute @type = "ms".
 
 ### Comment
 
 Inserts a comment with <!---     ---->. This is not an xml element, but a comment that will normally not be read when parsing the file. It's a comment meant for future human readers, particularly the correctors of the file.
 
-### New Stanza, New Verse, New Word
+### New Stanza, New Verse
+
+New Stanza inserts a \<lg> element with two verses (\<l>), each of them including a \<lb> and five \<w>. This will always be added after the current \<lg>, even in standing in one of its descendants.
+
+New Verse includes a \<l> element including a \<lb> and five \<w>. This will always be added after the current \<l>, even in standing in one of its descendants.
+
+### New Word
+
+Inserts a new \<w> element. If standing on a \<l> element, the \<w> element is inserted in the current space within the \<l>. If standing in any line-level element (\<w>, \<pc>, \<metamark>) it is inserted after the current element. If standing in an element whose ancestor is a \<w> element (\<hi>, \<am>, \<reg>, etc.) the new \<w> is inserted after that ancestor \<w>.
 
 
-## Attributes
+# Attributes
 
 ### Verse and Line Number
 
+Verse Number inserts the attribute @n in the current \<l> element (if standing on a \<l>) or in the ancestor \<l> (if not standing on a <l>). The number must be inserted using a dialogue box.
+
+Line Number inserts the attribute @n in the current \<lb> (if standing on a \<lb>) or in the preceding \<lb> (if not standing on a \<lb>). The number must be inserted using a dialogue box. A value is suggested in the dialogue box, which corresponds to the value of the @n attribute of the previous \<lb> plus one. This makes their inclusion easier, and helps to check if the intended value is correct, but you should always double check, because in some cases the suggested value might not be correct.
 
 ### Indent
 
+Inserts the attribute @rend= "indent" at the self-or-ancestor \<l> element.
+
 ### Join
+
+Adds the attribute @join to the current element. This attribute indicates that two tokens (\<w>, \<pc>, etc.) are not divided by whitespace in the source. The dialogue box asks if the value of the attribute should be "right", "left" or "both". This value indicates where the token is connected to another one. For that reason, if two tokens are connected, the first one will have the attribute @join= "right", the second one @join= "left". "both" means, that the token is connected on both sides. 
+
+When adding this attribute on one element, the function automatically adds the corresponding attribute in the element for the connected token (if possible). So, if you add @join= "right" to one \<w> element, the following \<w> or \<pc> will get the attribute @join= "left". If you add @join= "left", the previous token will get the attribute @join= "right" If you add the attribute @join= "both", the token the previous token get the attribute @join= "right" and the following token the attribute @join= "left". If there is no corresponding sibling element, then the attribute is only added in the current element.
 
 
 ### Broken-word
+Adds the attribute @part to the current element. This attribute indicates that two \<w> elements are divided by some other element (\<pc>, \<lb>, etc.), but should be considered as only one token. The dialogue box asks if the value of the attribute should be "I" (for initial) or "F" (for final). The first part of the token will have the attribute @part= "I", the second one @part= "F".
 
-## Abbreviation
+When adding this attribute on one element, the function automatically adds the corresponding attribute in the element for the other part of the word (if possible). So, if you add @part= "I" to one \<w> element, the following \<w> will get the attribute @part= "F". If you add @part= "F", the previous \<w> will get the attribute @part= "I". If there is no corresponding sibling \<w> element, then the attribute is only added in the current element.
+
+
+# Abbreviation
+
+## Abbr (Shift + Cmd + A / Shift + Ctrl + A)
+
+Inserts the whole code for a complete abbreviation with expansion:
+
+	<choice><am></am><ex></ex></choice>
+
+The content is inserted through a dialogue box which asks in turn:
+1. The base letter. On which letter is the abbreviation sign located.
+2. The abbreviation sign, with suggestions.
+3. The expansion (should include the base letter and the expanded abbreviation)
+
+If a letter is selected prior to activating the function, that letter is suggested as the base letter in the first dialogue box.
+
+# Full words
+
+Insert the encoding for commonly occurring full words. The options are:
+1.This is the encoding for vn̄, which regularizes the first *v* to *u* and expands the abbreviation on the *n*:
+
+	<choice><orig>v</orig><reg>u</reg></choice><choice><am>n̄</am><ex>nd</ex></choice>
+
+
+
+# Special Characters
+
+These options insert one or more characters, without any tags. 
+
+
+
 
 
 
