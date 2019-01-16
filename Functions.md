@@ -8,7 +8,7 @@ Most function are divided into different categories, that correspond with one of
 
 Each of these categories groups together a set of related functions:
 
-**Insert Tags** = Most functions that insert XML elements and some other general content objects (except abbreviations, see below).
+**[Insert Tags](#insert-tags)** = Most functions that insert XML elements and some other general content objects (except abbreviations, see below).
 
 **Attributes** = Functions that change or add attributes.
 
@@ -18,7 +18,20 @@ Each of these categories groups together a set of related functions:
 
 **Special Characters** = Functions that add a single special character (not XML elements)
 
-# Insert Tags
+Below there is a detailed description of each of these.
+
+There is also special reduced tab with very common commands (abbr, regularize, new-word) and two special actions: delete current word and delete current tag. These can be found with the following symbols:
+
+![alt text](img/delete-word-tag.png)
+
+The first of these symbols deletes (delete current word) the current \<w> element, even if standing in one of its decendants. So, if you are in an \<am> inside a \<choice> inside a \<w>, this button will delete that \<w> element and all its descendants.
+
+The second of these symbols (unwrap), deletes the current tag, but leaves the element content intact. So, for example, if you are inside a \<hi> element and press this button, the \<hi> tag will disappear, but the text will remain:
+
+	Before: <w><hi>U</hi>nd</w>    After: <w>Und</w>
+
+<a name="insert-tags"></a>
+# Insert Tags 
 
 ### Regularize (first section)
 
@@ -134,6 +147,7 @@ If a letter is selected prior to activating the function, that letter is suggest
 # Full words
 
 Insert the encoding for commonly occurring full words. The options are:
+
 1.This is the encoding for vn̄, which regularizes the first *v* to *u* and expands the abbreviation on the *n*:
 
 	<choice><orig>v</orig><reg>u</reg></choice><choice><am>n̄</am><ex>nd</ex></choice>
