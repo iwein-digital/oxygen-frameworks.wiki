@@ -14,7 +14,7 @@ Each of these categories groups together a set of related functions:
 
 **[Abbreviation](#abbreviation)** = Abbreviations are XML elements, but they have their own tab.
 
-**[Full Words](#full-word)** = Functions that insert commonly occuring words with abbreviations or other phenomena that need a specific encoding.
+**[Full Words](#full-words)** = Functions that insert commonly occuring words with abbreviations or other phenomena that need a specific encoding.
 
 **[Special Characters](#sp-char)** = Functions that add a single special character (not XML elements)
 
@@ -33,7 +33,7 @@ The second of these symbols (unwrap), deletes the current tag, but leaves the el
 <a name="insert-tags"></a>
 # Insert Tags 
 
-### Regularize (first section)
+### Regularize (+ First Section x=>y)
 
 Shortcut: Shift + Cmd + R / Shift + Ctrl + R
 
@@ -51,7 +51,7 @@ This is the "smart" and fast way to create abbreviations for i/j and u/v, howeve
 
 	<choice><orig>u</orig><reg>v</reg></choice>
 
-### Add, Del, Damage (Second Section)
+### Add, Del, Damage 
 
 To understand how to use the elements in this section, consult the Guidelines.
 
