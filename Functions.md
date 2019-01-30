@@ -51,15 +51,17 @@ This is the "smart" and fast way to create abbreviations for i/j and u/v, howeve
 
 	<choice><orig>u</orig><reg>v</reg></choice>
 
-### Add, Del, Damage 
+### Add, Del, Subst, Damage 
 
 To understand how to use the elements in this section, consult the Guidelines.
 
-Add inserts an \<add> element. A dialogue-box requires to include the attribute @place, which indicates the place the content has been added. If the @place= "above", the content will be represented as superindex.
+**Add** inserts an \<add> element. A dialogue-box requires to include the attribute @place, which indicates the place the content has been added. If the @place= "above", the content will be represented as superindex.
 
-Del inserts a \<del> element. The content of the element is represented with a strike through. This does not mean that the text has been deleted using this method in the source. It could be underlines, or erased, but the representation in the framework will always be strikethrough, in order to easily identify the element and avoid confusion with other visualizations.
+**Del** inserts a \<del> element. The content of the element is represented with a strike through. This does not mean that the text has been deleted using this method in the source. It could be underlines, or erased, but the representation in the framework will always be strikethrough, in order to easily identify the element and avoid confusion with other visualizations.
 
-Damage inserts a \<damage> element.
+**Subst** Inserts the combination of \<subst>\<del>content\</del>\<add>content\</add>\</subst>. It's used when an addition is clearly used to replace a deletion. If text is selected when using this function, that content will be added inside the \<del>. If not, then the space inside the element will be left to complete by the user. The element \<add> is always added without content and needs to be inserted by the user. A combobox will ask for the relevant attributes for the \<del> (@rendition) and the \<add> (@rendition or @placeRef) elements. If \<del> has @rendition="hc:Adapted", the same will be automatically added to \<add>. In all other values of @rendition for \<del>, a combobox will ask the user for the value of the attribute @hei:placeRef, which indicates where the addition has taken place. 
+
+**Damage** inserts a \<damage> element.
 
 ### Pb, Cb
 
